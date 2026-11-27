@@ -24,7 +24,12 @@ export async function submitEnrollment(request, ports) {
   }
 
   const claim = await idempotency.reserve(scope, idempotencyKey, fingerprint);
-  await seat.tryReserve(classId);
+  const seatResult = await seat.tryReserve(classId);
+  if (seatResult.status === 'FULL') {
+    // Kelas penuh (U8-R06): lepas klaim sementara agar key dapat dicoba lagi; bukan hasil sukses.
+    await idempotency.abort(claim.token);
+    return { code: 'CLASS_FULL' };
+  }
   const saved = await enrollment.save({ studentId, classId, term });
 
   const result = { code: 'OK', enrollmentId: saved.enrollmentId };
