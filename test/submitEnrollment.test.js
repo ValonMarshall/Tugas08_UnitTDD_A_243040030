@@ -1,0 +1,38 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { submitEnrollment } from '../src/submitEnrollment.js';
+import { createDoubles } from '../support/doubles.js';
+
+const KEY = 'abcdefghijklmnop'; // 16 karakter
+const req = (over = {}) => ({
+  studentId: 'MHS001',
+  classId: 'KLS001',
+  term: '2026-GANJIL',
+  idempotencyKey: KEY,
+  ...over,
+});
+
+describe('submitEnrollment (U8 v1.0)', () => {
+  it('UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat', async () => {
+    // Data awal: KLS001 punya 2 kursi, belum ada klaim key.
+    const d = createDoubles({ seats: 2 });
+    // Aksi
+    const result = await submitEnrollment(req(), d.ports);
+    // Hasil
+    assert.equal(result.code, 'OK');
+    assert.equal(typeof result.enrollmentId, 'string');
+    // Efek samping yang harus terjadi
+    assert.equal(d.state.enrollments.length, 1);
+    assert.equal(d.state.enrollments[0].enrollmentId, result.enrollmentId);
+    assert.equal(d.state.enrollments[0].studentId, 'MHS001');
+    assert.equal(d.state.enrollments[0].classId, 'KLS001');
+    assert.equal(d.state.enrollments[0].term, '2026-GANJIL');
+    assert.equal(d.seatsLeft('KLS001'), 1);
+    assert.equal(d.completedClaims().length, 1);
+    assert.deepEqual(d.completedClaims()[0].result, result);
+    assert.ok(d.completedClaims()[0].fingerprint);
+    // Efek samping yang tidak boleh terjadi
+    assert.equal(d.calls.release, 0);
+    assert.equal(d.pendingClaims().length, 0);
+  });
+});
