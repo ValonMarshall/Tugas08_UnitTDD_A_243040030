@@ -1,0 +1,33 @@
+$ npm test    # klon bersih #1 dari repo, HEAD=1395782, 2026-11-27T09:29:06Z, tanpa node_modules
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.590201ms)
+✔ BASE baseline (1.173057ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (2.97626ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (0.488087ms)
+  ✔ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.213723ms)
+  ✔ UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses (0.169178ms)
+  ✔ UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil (0.242148ms)
+  ✔ UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim key dibersihkan (0.278462ms)
+  ✔ UT06 retry setelah save gagal (key sama) -> berhasil tanpa kehilangan atau menggandakan kursi (0.276351ms)
+  ✔ UT07 panjang key 15 -> INVALID_KEY tanpa mutasi (0.191756ms)
+  ✔ UT08 panjang key 16 -> diterima jika syarat lain sah (0.237136ms)
+  ✔ UT09 panjang key 64 -> diterima jika syarat lain sah (0.354985ms)
+  ✔ UT10 panjang key 65 -> INVALID_KEY tanpa mutasi (0.117833ms)
+  ✔ UT11 key sama pada mahasiswa atau term berbeda -> tidak saling mengambil hasil (0.203461ms)
+  ✔ UT12 replay tetap mengembalikan hasil pertama walau double seat sekarang menyatakan penuh (1.614936ms)
+  ✔ UT13 replay dengan urutan properti objek berbeda tetap dianggap payload sama (U8-R02) (0.217129ms)
+✔ submitEnrollment (U8 v1.0) (8.628785ms)
+ℹ tests 15
+ℹ suites 2
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.689489
+exit code: 0
