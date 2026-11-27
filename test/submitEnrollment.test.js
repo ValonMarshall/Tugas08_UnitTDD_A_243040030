@@ -42,12 +42,13 @@ describe('submitEnrollment (U8 v1.0)', () => {
     const first = await submitEnrollment(req(), d.ports);
     assert.equal(first.code, 'OK');
     // Aksi: kirim ulang permintaan yang sama persis.
-    const second = await submitEnrollment(req(), d.ports);
+    // Galat dari implementasi ditangkap supaya tidak menutupi pemeriksaan efek ganda di bawah.
+    const second = await submitEnrollment(req(), d.ports).catch(() => null);
+    // Efek samping yang tidak boleh terjadi: enrollment/kursi/hasil kedua (diperiksa lebih dulu).
+    assert.equal(d.state.enrollments.length, 1, 'replay tidak boleh membuat enrollment kedua');
+    assert.equal(d.seatsLeft('KLS001'), 1, 'replay tidak boleh mengambil kursi kedua');
     // Hasil: code dan enrollmentId sama dengan yang pertama.
     assert.deepEqual(second, first);
-    // Efek samping yang tidak boleh terjadi: enrollment/kursi/hasil kedua.
-    assert.equal(d.state.enrollments.length, 1);
-    assert.equal(d.seatsLeft('KLS001'), 1);
     assert.equal(d.calls.tryReserve, 1);
     assert.equal(d.calls.save, 1);
     assert.equal(d.calls.complete, 1);
