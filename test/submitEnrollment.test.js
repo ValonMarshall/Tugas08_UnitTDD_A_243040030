@@ -55,4 +55,23 @@ describe('submitEnrollment (U8 v1.0)', () => {
     assert.equal(d.completedClaims().length, 1);
     assert.deepEqual(d.completedClaims()[0].result, first);
   });
+
+  it('UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah', async () => {
+    // Data awal: KLS001 dan KLS002 masing-masing 2 kursi; permintaan pertama untuk KLS001 sukses.
+    const d = createDoubles({ seats: 2 });
+    const first = await submitEnrollment(req(), d.ports);
+    assert.equal(first.code, 'OK');
+    // Aksi: key sama (scope sama) tetapi classId berbeda -> fingerprint berbeda.
+    const second = await submitEnrollment(req({ classId: 'KLS002' }), d.ports);
+    // Hasil
+    assert.equal(second.code, 'IDEMPOTENCY_CONFLICT');
+    assert.equal(second.enrollmentId, undefined);
+    // Efek samping yang tidak boleh terjadi: data kursi/enrollment dan hasil pertama berubah.
+    assert.equal(d.state.enrollments.length, 1);
+    assert.equal(d.seatsLeft('KLS001'), 1);
+    assert.equal(d.seatsLeft('KLS002'), 2);
+    assert.equal(d.calls.save, 1);
+    assert.equal(d.completedClaims().length, 1);
+    assert.deepEqual(d.completedClaims()[0].result, first);
+  });
 });
