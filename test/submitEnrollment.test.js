@@ -74,4 +74,33 @@ describe('submitEnrollment (U8 v1.0)', () => {
     assert.equal(d.completedClaims().length, 1);
     assert.deepEqual(d.completedClaims()[0].result, first);
   });
+
+  it('UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses', async () => {
+    // Data awal: KLS001 tidak punya kursi (stub kelas penuh).
+    const d = createDoubles({ seats: 0 });
+    // Aksi
+    const result = await submitEnrollment(req(), d.ports).catch((e) => ({ thrown: e.message }));
+    // Efek samping yang tidak boleh terjadi (diperiksa lebih dulu)
+    assert.equal(d.state.enrollments.length, 0, 'tidak boleh ada enrollment');
+    assert.equal(d.calls.save, 0);
+    assert.equal(d.seatsLeft('KLS001'), 0);
+    assert.equal(d.completedClaims().length, 0, 'kegagalan tidak boleh disimpan sebagai hasil sukses');
+    assert.equal(d.pendingClaims().length, 0, 'klaim sementara dilepas');
+    // Hasil
+    assert.equal(result.code, 'CLASS_FULL');
+    assert.equal(result.enrollmentId, undefined);
+  });
+
+  it('UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil', async () => {
+    const d = createDoubles({ seats: 0 });
+    const full = await submitEnrollment(req(), d.ports).catch((e) => ({ thrown: e.message }));
+    assert.equal(full.code, 'CLASS_FULL');
+    // Kursi menjadi tersedia, lalu retry dengan key yang sama.
+    d.setSeats('KLS001', 1);
+    const retry = await submitEnrollment(req(), d.ports);
+    assert.equal(retry.code, 'OK');
+    assert.equal(d.state.enrollments.length, 1);
+    assert.equal(d.seatsLeft('KLS001'), 0);
+    assert.equal(d.completedClaims().length, 1);
+  });
 });
