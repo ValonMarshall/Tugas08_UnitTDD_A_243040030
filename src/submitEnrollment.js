@@ -17,7 +17,11 @@ export async function submitEnrollment(request, ports) {
 
   // Replay (U8-R04): key + scope sama -> kembalikan hasil pertama tanpa efek tambahan.
   const prior = await idempotency.find(scope, idempotencyKey);
-  if (prior) return { ...prior.result };
+  if (prior) {
+    // Konflik payload (U8-R05): key sama tetapi fingerprint berbeda.
+    if (prior.fingerprint !== fingerprint) return { code: 'IDEMPOTENCY_CONFLICT' };
+    return { ...prior.result };
+  }
 
   const claim = await idempotency.reserve(scope, idempotencyKey, fingerprint);
   await seat.tryReserve(classId);
