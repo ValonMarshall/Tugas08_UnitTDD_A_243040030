@@ -103,4 +103,34 @@ describe('submitEnrollment (U8 v1.0)', () => {
     assert.equal(d.seatsLeft('KLS001'), 0);
     assert.equal(d.completedClaims().length, 1);
   });
+
+  it('UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim key dibersihkan', async () => {
+    // Data awal: KLS001 punya 2 kursi; enrollment.save disimulasikan melempar galat sekali (stub).
+    const d = createDoubles({ seats: 2, failSave: 1 });
+    // Aksi (galat tak terduga ditangkap agar efek samping tetap diperiksa)
+    const result = await submitEnrollment(req(), d.ports).catch((e) => ({ thrown: e.message }));
+    // Efek samping yang harus terjadi / tidak boleh terjadi
+    assert.equal(d.calls.release, 1, 'release dipanggil tepat sekali');
+    assert.equal(d.seatsLeft('KLS001'), 2, 'kursi kembali utuh');
+    assert.equal(d.state.enrollments.length, 0);
+    assert.equal(d.pendingClaims().length, 0, 'klaim key yang belum selesai dihapus');
+    assert.equal(d.completedClaims().length, 0);
+    assert.equal(d.calls.complete, 0);
+    // Hasil
+    assert.equal(result.code, 'SAVE_FAILED');
+    assert.equal(result.enrollmentId, undefined);
+  });
+
+  it('UT06 retry setelah save gagal (key sama) -> berhasil tanpa kehilangan atau menggandakan kursi', async () => {
+    const d = createDoubles({ seats: 2, failSave: 1 });
+    const failed = await submitEnrollment(req(), d.ports).catch((e) => ({ thrown: e.message }));
+    const retry = await submitEnrollment(req(), d.ports).catch((e) => ({ thrown: e.message }));
+    assert.equal(failed.code, 'SAVE_FAILED');
+    assert.equal(retry.code, 'OK');
+    assert.equal(d.state.enrollments.length, 1, 'tepat satu enrollment');
+    assert.equal(d.seatsLeft('KLS001'), 1, 'tepat satu kursi terpakai (2 - 1)');
+    assert.equal(d.calls.release, 1);
+    assert.equal(d.completedClaims().length, 1);
+    assert.deepEqual(d.completedClaims()[0].result, retry);
+  });
 });
