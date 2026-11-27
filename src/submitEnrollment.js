@@ -30,7 +30,15 @@ export async function submitEnrollment(request, ports) {
     await idempotency.abort(claim.token);
     return { code: 'CLASS_FULL' };
   }
-  const saved = await enrollment.save({ studentId, classId, term });
+  let saved;
+  try {
+    saved = await enrollment.save({ studentId, classId, term });
+  } catch {
+    // Save gagal (U8-R07): kembalikan kursi tepat sekali dan hapus klaim key yang belum selesai.
+    await seat.release(seatResult.reservation);
+    await idempotency.abort(claim.token);
+    return { code: 'SAVE_FAILED' };
+  }
 
   const result = { code: 'OK', enrollmentId: saved.enrollmentId };
   await idempotency.complete(claim.token, result);
