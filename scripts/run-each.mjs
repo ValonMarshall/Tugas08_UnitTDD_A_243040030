@@ -13,7 +13,9 @@ console.log('Urutan acak:', ids.join(' '));
 let failed = 0;
 for (const id of ids) {
   const r = spawnSync(process.execPath, ['--test', '--test-reporter=tap', '--test-name-pattern', `^${id} `], { encoding: 'utf8' });
-  const pass = /^# pass 1$/m.test(r.stdout) && /^# fail 0$/m.test(r.stdout) && r.status === 0;
+  // Tepat satu test UTxx yang dijalankan (pass dihitung dari baris 'ok N - UTxx'), tidak ada yang gagal.
+  const ran = (r.stdout.match(/^\s*ok \d+ - UT\d+ /gm) || []).length;
+  const pass = ran === 1 && /^# fail 0$/m.test(r.stdout) && r.status === 0;
   console.log(`${pass ? 'PASS' : 'FAIL'}  ${id} (dijalankan sendiri)`);
   if (!pass) failed++;
 }
