@@ -1,0 +1,41 @@
+$ npm run mutation   # HEAD=1f24af3 2026-11-27T09:28:23Z
+
+> submit-enrollment-u8@1.0.0 mutation
+> node scripts/mutation.mjs
+
+== Suite pada kode ASLI ==
+ℹ tests 15 | ℹ pass 15 | ℹ fail 0
+
+== Suite pada kode MUTASI (fingerprint dihapus) ==
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.585891ms)
+✔ BASE baseline (1.108831ms)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (2.343783ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (0.247255ms)
+  ✖ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.877129ms)
+  ✔ UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses (0.177606ms)
+  ✔ UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil (0.185856ms)
+  ✔ UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim key dibersihkan (0.20749ms)
+  ✔ UT06 retry setelah save gagal (key sama) -> berhasil tanpa kehilangan atau menggandakan kursi (0.242769ms)
+  ✔ UT07 panjang key 15 -> INVALID_KEY tanpa mutasi (0.17658ms)
+  ✔ UT08 panjang key 16 -> diterima jika syarat lain sah (0.216786ms)
+  ✔ UT09 panjang key 64 -> diterima jika syarat lain sah (0.359535ms)
+  ✔ UT10 panjang key 65 -> INVALID_KEY tanpa mutasi (0.108737ms)
+  ✔ UT11 key sama pada mahasiswa atau term berbeda -> tidak saling mengambil hasil (0.208283ms)
+  ✔ UT12 replay tetap mengembalikan hasil pertama walau double seat sekarang menyatakan penuh (1.198873ms)
+  ✔ UT13 replay dengan urutan properti objek berbeda tetap dianggap payload sama (U8-R02) (0.196673ms)
+✖ submitEnrollment (U8 v1.0) (7.79276ms)
+ℹ tests 15
+ℹ pass 14
+ℹ fail 1
+✖ failing tests:
+✖ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.877129ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  + 'OK'
+  - 'IDEMPOTENCY_CONFLICT'
+
+Hasil mutation: TERDETEKSI (killed) oleh assertion perilaku
+
+== Suite pada kode ASLI setelah mutation (kode benar dikembalikan/tidak pernah diubah) ==
+ℹ tests 15 | ℹ pass 15 | ℹ fail 0 exit=0
+exit code: 0

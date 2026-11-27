@@ -1,0 +1,43 @@
+$ npm test        # HEAD=222b30f test(red): UT03 key sama, classId berbeda -> conflict | 2026-11-27T09:27:26Z | RED konflik payload (UT03)
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.512816ms)
+✔ BASE baseline (1.100358ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (1.24734ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (1.271877ms)
+  ✖ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.8487ms)
+✖ submitEnrollment (U8 v1.0) (4.199645ms)
+ℹ tests 4
+ℹ suites 2
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.7372
+
+✖ failing tests:
+
+test at test/submitEnrollment.test.js:59:3
+✖ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.8487ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'OK'
+  - 'IDEMPOTENCY_CONFLICT'
+  
+      at TestContext.<anonymous> (file:///home/claude/submit-enrollment-u8/test/submitEnrollment.test.js:67:12)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OK',
+    expected: 'IDEMPOTENCY_CONFLICT',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit code: 1

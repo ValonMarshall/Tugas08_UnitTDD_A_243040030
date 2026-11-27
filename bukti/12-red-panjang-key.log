@@ -1,0 +1,70 @@
+$ npm test        # HEAD=44f5fe3 test(red): UT07-UT10 batas panjang key 15/16/64/65 | 2026-11-27T09:27:59Z | RED panjang key (UT07-UT10)
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.597406ms)
+✔ BASE baseline (1.129544ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (2.462241ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (0.248629ms)
+  ✔ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.169858ms)
+  ✔ UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses (0.199625ms)
+  ✔ UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil (0.216104ms)
+  ✔ UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim key dibersihkan (0.149778ms)
+  ✔ UT06 retry setelah save gagal (key sama) -> berhasil tanpa kehilangan atau menggandakan kursi (0.225424ms)
+  ✖ UT07 panjang key 15 -> INVALID_KEY tanpa mutasi (0.88995ms)
+  ✔ UT08 panjang key 16 -> diterima jika syarat lain sah (0.315097ms)
+  ✔ UT09 panjang key 64 -> diterima jika syarat lain sah (0.310836ms)
+  ✖ UT10 panjang key 65 -> INVALID_KEY tanpa mutasi (0.252035ms)
+✖ submitEnrollment (U8 v1.0) (6.32051ms)
+ℹ tests 12
+ℹ suites 2
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.846812
+
+✖ failing tests:
+
+test at test/submitEnrollment.test.js:137:3
+✖ UT07 panjang key 15 -> INVALID_KEY tanpa mutasi (0.88995ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'OK'
+  - 'INVALID_KEY'
+  
+      at TestContext.<anonymous> (file:///home/claude/submit-enrollment-u8/test/submitEnrollment.test.js:142:12)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OK',
+    expected: 'INVALID_KEY',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/submitEnrollment.test.js:167:3
+✖ UT10 panjang key 65 -> INVALID_KEY tanpa mutasi (0.252035ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'OK'
+  - 'INVALID_KEY'
+  
+      at TestContext.<anonymous> (file:///home/claude/submit-enrollment-u8/test/submitEnrollment.test.js:172:12)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OK',
+    expected: 'INVALID_KEY',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit code: 1

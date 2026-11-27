@@ -1,0 +1,24 @@
+$ npm test        # HEAD=93d27b1 feat(green): CLASS_FULL tanpa enrollment, klaim key dilepas (UT04, UT14) | 2026-11-27T09:27:48Z | GREEN kelas penuh
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.492664ms)
+✔ BASE baseline (1.138787ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (1.29686ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (1.172161ms)
+  ✔ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.177277ms)
+  ✔ UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses (0.141369ms)
+  ✔ UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil (0.251279ms)
+✔ submitEnrollment (U8 v1.0) (3.754614ms)
+ℹ tests 6
+ℹ suites 2
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.281235
+exit code: 0

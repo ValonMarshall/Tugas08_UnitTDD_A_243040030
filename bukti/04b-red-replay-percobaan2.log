@@ -1,0 +1,40 @@
+$ npm test        # HEAD=7ce9330 test(red): UT02 diperbaiki agar gagal di assertion efek ganda (red sebelumnya crash TypeError) | 2026-11-27T09:27:16Z | RED replay (UT02) setelah perbaikan test
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.553254ms)
+✔ BASE baseline (1.253989ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (1.245233ms)
+  ✖ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (1.671169ms)
+✖ submitEnrollment (U8 v1.0) (3.577611ms)
+ℹ tests 3
+ℹ suites 2
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.466796
+
+✖ failing tests:
+
+test at test/submitEnrollment.test.js:39:3
+✖ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (1.671169ms)
+  AssertionError [ERR_ASSERTION]: replay tidak boleh membuat enrollment kedua
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///home/claude/submit-enrollment-u8/test/submitEnrollment.test.js:48:12)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit code: 1

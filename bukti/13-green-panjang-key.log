@@ -1,0 +1,30 @@
+$ npm test        # HEAD=054bfbc feat(green): validasi panjang key 16-64 (UT07, UT10) | 2026-11-27T09:28:00Z | GREEN panjang key
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.54154ms)
+✔ BASE baseline (1.061457ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (2.493909ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (0.248312ms)
+  ✔ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.16745ms)
+  ✔ UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses (0.200697ms)
+  ✔ UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil (0.217208ms)
+  ✔ UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim key dibersihkan (0.150041ms)
+  ✔ UT06 retry setelah save gagal (key sama) -> berhasil tanpa kehilangan atau menggandakan kursi (0.219869ms)
+  ✔ UT07 panjang key 15 -> INVALID_KEY tanpa mutasi (0.21103ms)
+  ✔ UT08 panjang key 16 -> diterima jika syarat lain sah (0.229761ms)
+  ✔ UT09 panjang key 64 -> diterima jika syarat lain sah (0.280021ms)
+  ✔ UT10 panjang key 65 -> INVALID_KEY tanpa mutasi (0.099394ms)
+✔ submitEnrollment (U8 v1.0) (5.341978ms)
+ℹ tests 12
+ℹ suites 2
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 99.403275
+exit code: 0

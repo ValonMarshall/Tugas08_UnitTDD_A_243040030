@@ -1,0 +1,20 @@
+$ npm test        # HEAD=9489a8c feat(green): jalur sukses key baru lulus UT01 (implementasi minimum) | 2026-11-27T09:26:39Z | GREEN fitur sukses
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.514325ms)
+✔ BASE baseline (1.167111ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (1.18573ms)
+✔ submitEnrollment (U8 v1.0) (1.760589ms)
+ℹ tests 2
+ℹ suites 2
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.510429
+exit code: 0

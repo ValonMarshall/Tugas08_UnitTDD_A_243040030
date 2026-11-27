@@ -1,0 +1,60 @@
+$ npm test        # HEAD=bb05f95 test(red): UT04 dan UT14 kelas penuh | 2026-11-27T09:27:48Z | RED kelas penuh (UT04, UT14)
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.611826ms)
+✔ BASE baseline (1.171012ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (1.385535ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (1.351952ms)
+  ✔ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.188843ms)
+  ✖ UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses (0.723411ms)
+  ✖ UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil (0.425093ms)
+✖ submitEnrollment (U8 v1.0) (4.84895ms)
+ℹ tests 6
+ℹ suites 2
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.716122
+
+✖ failing tests:
+
+test at test/submitEnrollment.test.js:78:3
+✖ UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses (0.723411ms)
+  AssertionError [ERR_ASSERTION]: tidak boleh ada enrollment
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (file:///home/claude/submit-enrollment-u8/test/submitEnrollment.test.js:84:12)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/submitEnrollment.test.js:94:3
+✖ UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil (0.425093ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'OK' !== 'CLASS_FULL'
+  
+      at TestContext.<anonymous> (file:///home/claude/submit-enrollment-u8/test/submitEnrollment.test.js:97:12)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'OK',
+    expected: 'CLASS_FULL',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+exit code: 1

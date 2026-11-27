@@ -1,0 +1,22 @@
+$ npm run test:each   # HEAD=a788368 2026-11-27T09:28:32Z
+
+> submit-enrollment-u8@1.0.0 test:each
+> node scripts/run-each.mjs
+
+Urutan acak: UT14 UT08 UT06 UT05 UT03 UT09 UT04 UT01 UT13 UT11 UT12 UT02 UT10 UT07
+PASS  UT14 (dijalankan sendiri)
+PASS  UT08 (dijalankan sendiri)
+PASS  UT06 (dijalankan sendiri)
+PASS  UT05 (dijalankan sendiri)
+PASS  UT03 (dijalankan sendiri)
+PASS  UT09 (dijalankan sendiri)
+PASS  UT04 (dijalankan sendiri)
+PASS  UT01 (dijalankan sendiri)
+PASS  UT13 (dijalankan sendiri)
+PASS  UT11 (dijalankan sendiri)
+PASS  UT12 (dijalankan sendiri)
+PASS  UT02 (dijalankan sendiri)
+PASS  UT10 (dijalankan sendiri)
+PASS  UT07 (dijalankan sendiri)
+Semua 14 test lulus saat dijalankan sendiri.
+exit code: 0

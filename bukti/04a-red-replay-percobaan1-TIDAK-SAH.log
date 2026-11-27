@@ -1,0 +1,32 @@
+$ npm test        # HEAD=fa7fe22 test(red): UT02 replay key dan payload sama | 2026-11-27T09:26:45Z | RED fitur replay (UT02)
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.635823ms)
+✔ BASE baseline (1.176794ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (1.242516ms)
+  ✖ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (1.282087ms)
+✖ submitEnrollment (U8 v1.0) (3.270206ms)
+ℹ tests 3
+ℹ suites 2
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.175475
+
+✖ failing tests:
+
+test at test/submitEnrollment.test.js:39:3
+✖ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (1.282087ms)
+  TypeError: Cannot read properties of undefined (reading 'id')
+      at Object.complete (file:///home/claude/submit-enrollment-u8/support/doubles.js:38:40)
+      at submitEnrollment (file:///home/claude/submit-enrollment-u8/src/submitEnrollment.js:23:21)
+      at async TestContext.<anonymous> (file:///home/claude/submit-enrollment-u8/test/submitEnrollment.test.js:45:20)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+exit code: 1

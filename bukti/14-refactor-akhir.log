@@ -1,0 +1,30 @@
+$ npm test        # HEAD=5e34eed refactor: ekstrak isValidKey dan konstanta batas key, perilaku tetap | 2026-11-27T09:28:00Z | REFACTOR akhir
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.498337ms)
+✔ BASE baseline (1.071635ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (2.428981ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (0.307728ms)
+  ✔ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.181646ms)
+  ✔ UT04 kelas penuh -> CLASS_FULL, tanpa enrollment, kursi tidak berkurang, tidak disimpan sebagai sukses (0.142009ms)
+  ✔ UT14 CLASS_FULL lalu kursi tersedia -> key yang sama dapat dicoba lagi dan berhasil (0.210073ms)
+  ✔ UT05 save gagal setelah reservasi -> SAVE_FAILED, kursi dilepas sekali, klaim key dibersihkan (0.184998ms)
+  ✔ UT06 retry setelah save gagal (key sama) -> berhasil tanpa kehilangan atau menggandakan kursi (0.249372ms)
+  ✔ UT07 panjang key 15 -> INVALID_KEY tanpa mutasi (0.169578ms)
+  ✔ UT08 panjang key 16 -> diterima jika syarat lain sah (0.358919ms)
+  ✔ UT09 panjang key 64 -> diterima jika syarat lain sah (0.379308ms)
+  ✔ UT10 panjang key 65 -> INVALID_KEY tanpa mutasi (0.115113ms)
+✔ submitEnrollment (U8 v1.0) (5.649629ms)
+ℹ tests 12
+ℹ suites 2
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.056472
+exit code: 0

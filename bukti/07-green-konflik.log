@@ -1,0 +1,22 @@
+$ npm test        # HEAD=8485754 feat(green): tolak payload berbeda dengan key sama (UT03) | 2026-11-27T09:27:26Z | GREEN konflik
+
+> submit-enrollment-u8@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ BASE baseline
+  ✔ BASE modul mengekspor submitEnrollment dan doubles dapat dibuat (0.543948ms)
+✔ BASE baseline (1.084334ms)
+▶ submitEnrollment (U8 v1.0)
+  ✔ UT01 key baru + kursi ada -> OK, 1 enrollment, 1 kursi diambil, hasil dicatat (1.224596ms)
+  ✔ UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan (1.328701ms)
+  ✔ UT03 key sama, classId berbeda -> IDEMPOTENCY_CONFLICT, hasil pertama tidak berubah (0.224519ms)
+✔ submitEnrollment (U8 v1.0) (3.487347ms)
+ℹ tests 4
+ℹ suites 2
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.317961
+exit code: 0
