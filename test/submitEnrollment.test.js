@@ -133,4 +133,46 @@ describe('submitEnrollment (U8 v1.0)', () => {
     assert.equal(d.completedClaims().length, 1);
     assert.deepEqual(d.completedClaims()[0].result, retry);
   });
+
+  it('UT07 panjang key 15 -> INVALID_KEY tanpa mutasi', async () => {
+    const d = createDoubles({ seats: 2 });
+    const key = 'a'.repeat(15);
+    assert.equal(key.length, 15);
+    const result = await submitEnrollment(req({ idempotencyKey: key }), d.ports);
+    assert.equal(result.code, 'INVALID_KEY');
+    assert.equal(d.mutatingCalls(), 0, 'tidak ada port pengubah data yang dipanggil');
+    assert.equal(d.state.enrollments.length, 0);
+    assert.equal(d.seatsLeft('KLS001'), 2);
+    assert.equal(d.state.claims.size, 0);
+  });
+
+  it('UT08 panjang key 16 -> diterima jika syarat lain sah', async () => {
+    const d = createDoubles({ seats: 2 });
+    const key = 'b'.repeat(16);
+    assert.equal(key.length, 16);
+    const result = await submitEnrollment(req({ idempotencyKey: key }), d.ports);
+    assert.equal(result.code, 'OK');
+    assert.equal(d.state.enrollments.length, 1);
+  });
+
+  it('UT09 panjang key 64 -> diterima jika syarat lain sah', async () => {
+    const d = createDoubles({ seats: 2 });
+    const key = 'c'.repeat(64);
+    assert.equal(key.length, 64);
+    const result = await submitEnrollment(req({ idempotencyKey: key }), d.ports);
+    assert.equal(result.code, 'OK');
+    assert.equal(d.state.enrollments.length, 1);
+  });
+
+  it('UT10 panjang key 65 -> INVALID_KEY tanpa mutasi', async () => {
+    const d = createDoubles({ seats: 2 });
+    const key = 'd'.repeat(65);
+    assert.equal(key.length, 65);
+    const result = await submitEnrollment(req({ idempotencyKey: key }), d.ports);
+    assert.equal(result.code, 'INVALID_KEY');
+    assert.equal(d.mutatingCalls(), 0);
+    assert.equal(d.state.enrollments.length, 0);
+    assert.equal(d.seatsLeft('KLS001'), 2);
+    assert.equal(d.state.claims.size, 0);
+  });
 });
