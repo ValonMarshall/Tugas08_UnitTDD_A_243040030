@@ -12,6 +12,11 @@ export async function submitEnrollment(request, ports) {
   const { studentId, classId, term, idempotencyKey } = request;
   const { idempotency, seat, enrollment } = ports;
 
+  // Panjang key 16-64 inklusif (U8-R01); ditolak sebelum port pengubah data dipanggil.
+  if (typeof idempotencyKey !== 'string' || idempotencyKey.length < 16 || idempotencyKey.length > 64) {
+    return { code: 'INVALID_KEY' };
+  }
+
   const scope = scopeOf(request);
   const fingerprint = fingerprintOf(request);
 
