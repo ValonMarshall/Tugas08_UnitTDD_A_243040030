@@ -175,4 +175,40 @@ describe('submitEnrollment (U8 v1.0)', () => {
     assert.equal(d.seatsLeft('KLS001'), 2);
     assert.equal(d.state.claims.size, 0);
   });
+
+  it('UT11 key sama pada mahasiswa atau term berbeda -> tidak saling mengambil hasil', async () => {
+    const d = createDoubles({ seats: 5 });
+    const a = await submitEnrollment(req(), d.ports);
+    // Key sama, mahasiswa berbeda
+    const b = await submitEnrollment(req({ studentId: 'MHS002' }), d.ports);
+    // Key sama, term berbeda
+    const c = await submitEnrollment(req({ term: '2027-GENAP' }), d.ports);
+    for (const r of [a, b, c]) assert.equal(r.code, 'OK');
+    assert.equal(new Set([a.enrollmentId, b.enrollmentId, c.enrollmentId]).size, 3, 'enrollmentId berbeda');
+    assert.equal(d.state.enrollments.length, 3);
+    assert.equal(d.seatsLeft('KLS001'), 2, 'tiga kursi terpakai (5 - 3)');
+    assert.equal(d.completedClaims().length, 3);
+  });
+
+  it('UT12 replay tetap mengembalikan hasil pertama walau double seat sekarang menyatakan penuh', async () => {
+    const d = createDoubles({ seats: 1 });
+    const first = await submitEnrollment(req(), d.ports);
+    assert.equal(first.code, 'OK');
+    assert.equal(d.seatsLeft('KLS001'), 0); // kelas kini penuh
+    const replay = await submitEnrollment(req(), d.ports);
+    assert.deepEqual(replay, first);
+    assert.equal(d.calls.tryReserve, 1, 'seat tidak ditanya lagi saat replay');
+    assert.equal(d.state.enrollments.length, 1);
+    assert.equal(d.calls.release, 0);
+  });
+
+  it('UT13 replay dengan urutan properti objek berbeda tetap dianggap payload sama (U8-R02)', async () => {
+    const d = createDoubles({ seats: 2 });
+    const first = await submitEnrollment(req(), d.ports);
+    const reordered = { term: '2026-GANJIL', idempotencyKey: KEY, classId: 'KLS001', studentId: 'MHS001' };
+    const replay = await submitEnrollment(reordered, d.ports);
+    assert.deepEqual(replay, first);
+    assert.equal(d.state.enrollments.length, 1);
+    assert.equal(d.seatsLeft('KLS001'), 1);
+  });
 });
