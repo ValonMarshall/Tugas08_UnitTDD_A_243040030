@@ -1,3 +1,11 @@
+const KEY_MIN_LENGTH = 16;
+const KEY_MAX_LENGTH = 64;
+
+// Key valid: string 16-64 karakter, inklusif (U8-R01).
+function isValidKey(key) {
+  return typeof key === 'string' && key.length >= KEY_MIN_LENGTH && key.length <= KEY_MAX_LENGTH;
+}
+
 // Scope key = mahasiswa + term (U8-R02).
 function scopeOf({ studentId, term }) {
   return JSON.stringify([studentId, term]);
@@ -12,10 +20,8 @@ export async function submitEnrollment(request, ports) {
   const { studentId, classId, term, idempotencyKey } = request;
   const { idempotency, seat, enrollment } = ports;
 
-  // Panjang key 16-64 inklusif (U8-R01); ditolak sebelum port pengubah data dipanggil.
-  if (typeof idempotencyKey !== 'string' || idempotencyKey.length < 16 || idempotencyKey.length > 64) {
-    return { code: 'INVALID_KEY' };
-  }
+  // Ditolak sebelum port pengubah data dipanggil (U8-R01).
+  if (!isValidKey(idempotencyKey)) return { code: 'INVALID_KEY' };
 
   const scope = scopeOf(request);
   const fingerprint = fingerprintOf(request);
