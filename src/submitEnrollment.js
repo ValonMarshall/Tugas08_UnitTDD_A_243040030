@@ -15,6 +15,10 @@ export async function submitEnrollment(request, ports) {
   const scope = scopeOf(request);
   const fingerprint = fingerprintOf(request);
 
+  // Replay (U8-R04): key + scope sama -> kembalikan hasil pertama tanpa efek tambahan.
+  const prior = await idempotency.find(scope, idempotencyKey);
+  if (prior) return { ...prior.result };
+
   const claim = await idempotency.reserve(scope, idempotencyKey, fingerprint);
   await seat.tryReserve(classId);
   const saved = await enrollment.save({ studentId, classId, term });
