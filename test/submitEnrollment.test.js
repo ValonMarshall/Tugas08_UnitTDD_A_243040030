@@ -35,4 +35,23 @@ describe('submitEnrollment (U8 v1.0)', () => {
     assert.equal(d.calls.release, 0);
     assert.equal(d.pendingClaims().length, 0);
   });
+
+  it('UT02 replay key + payload sama -> hasil pertama, tanpa efek tambahan', async () => {
+    // Data awal: KLS001 punya 2 kursi; permintaan pertama sukses.
+    const d = createDoubles({ seats: 2 });
+    const first = await submitEnrollment(req(), d.ports);
+    assert.equal(first.code, 'OK');
+    // Aksi: kirim ulang permintaan yang sama persis.
+    const second = await submitEnrollment(req(), d.ports);
+    // Hasil: code dan enrollmentId sama dengan yang pertama.
+    assert.deepEqual(second, first);
+    // Efek samping yang tidak boleh terjadi: enrollment/kursi/hasil kedua.
+    assert.equal(d.state.enrollments.length, 1);
+    assert.equal(d.seatsLeft('KLS001'), 1);
+    assert.equal(d.calls.tryReserve, 1);
+    assert.equal(d.calls.save, 1);
+    assert.equal(d.calls.complete, 1);
+    assert.equal(d.completedClaims().length, 1);
+    assert.deepEqual(d.completedClaims()[0].result, first);
+  });
 });
