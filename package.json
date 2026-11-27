@@ -1,0 +1,13 @@
+{
+  "name": "submit-enrollment-u8",
+  "version": "1.0.0",
+  "description": "Tugas 08 VVPL (IF21W0504) - Unit test dan TDD submitEnrollment, paket U8 v1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test --test-reporter=spec",
+    "test:one": "node --test --test-reporter=spec --test-name-pattern",
+    "test:each": "node scripts/run-each.mjs",
+    "mutation": "node scripts/mutation.mjs"
+  }
+}
