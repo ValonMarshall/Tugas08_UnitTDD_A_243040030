@@ -1,12 +1,10 @@
 # Tugas 08 – Pengujian Unit dan TDD: `submitEnrollment` (Portal KRS, paket U8 v1.0)
 
-| | |
-|---|---|
 | Nama | Dion Marshall Avalon Adhiseputro |
 | NPM | 243040030 |
 | Kelas | A |
-| Mata kuliah | IF21W0504 – Verifikasi dan Validasi Perangkat Lunak (Universitas Pasundan) |
-| Versi paket kasus | U8 v1.0 (khusus latihan, bukan kebijakan akademik resmi) |
+| Mata kuliah | IF21W0504 – Verifikasi dan Validasi Perangkat Lunak |
+| Versi paket kasus | U8 v1.0  |
 
 ## Kebutuhan runtime
 - Node.js ≥ 22 (diuji pada v22.23.5), npm 10.x, Git 2.43. Test runner: `node:test` bawaan Node (ESM).
@@ -56,4 +54,4 @@ bukti/                     log teks hasil run (red/green/refactor, run bersih, u
 
 ## Starter dan bantuan AI
 - Tidak ada starter dari dosen; modul minimum dan baseline test dibuat sendiri (commit `d993b13`).
-- Pengerjaan dibantu Claude (AI): penyusunan kode, test, skrip, dan draf laporan. Semua log di `bukti/` adalah keluaran nyata dari perintah yang dijalankan; riwayat Git tidak disusun ulang atau di-squash. Cara memeriksa: jalankan `git log --oneline`, `git show <hash>`, lalu `npm test` dan `npm run mutation` sendiri. Rincian ada di laporan.
+- Pengerjaan dibantu Claude : penyusunan kode, test, dan skrip. Semua log di `bukti/` adalah keluaran nyata dari perintah yang dijalankan; riwayat Git tidak disusun ulang atau di-squash. Cara memeriksa: jalankan `git log --oneline`, `git show <hash>`, lalu `npm test` dan `npm run mutation` sendiri.
